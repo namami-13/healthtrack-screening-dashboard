@@ -8,7 +8,7 @@ HealthTrack is a small patient screening web application built with Python, Flas
 - Validate email addresses, dates of birth and numeric blood test values
 - Store records in a local SQLite database
 - Generate screening remarks for glucose, haemoglobin and cholesterol values
-- Call the official openFDA drug label API while generating remarks
+- Call the official GROK API while generating remarks
 - Continue working with a clear fallback message when the external API is temporarily unavailable
 
 ## Setup
@@ -38,7 +38,13 @@ python app.py
 
 ## External API
 
-The application calls the openFDA drug label API at `https://api.fda.gov/drug/label.json`. An API key is optional for a small demo. If needed, set an `OPENFDA_API_KEY` environment variable before starting the application.
+The application uses the Groq AI API to generate intelligent health remarks based on patient blood test results (Glucose, Haemoglobin, and Cholesterol). The AI model analyzes the provided values and generates possible health risk assessments, explanations, and lifestyle recommendations for educational purposes.
+
+To run the application, 
+- create a `.env` file in the project root and configure your Groq API key:
+ GROQ_API_KEY=your_api_key_here
+- The application securely loads the API key from environment variables and does not store sensitive credentials in the source code.
+
 
 ## Important Note
 
