@@ -1,0 +1,15 @@
+.venv/
+env/
+venv/
+ENV/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+patients.db
+
+.env
+.env.local
+.env.secret

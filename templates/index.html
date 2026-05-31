@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack | Patient Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">+</div>
+            <div>
+                <p class="brand-name">HealthTrack</p>
+                <p class="brand-subtitle">Patient screening records</p>
+            </div>
+        </div>
+        <button class="primary-button header-button" id="open-form-button">+ Add patient</button>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">HEALTH OVERVIEW</p>
+                <h1>Patient screening dashboard</h1>
+                <p class="hero-copy">Manage blood test records and generate quick screening remarks with an external health API lookup.</p>
+            </div>
+            <div class="hero-note">
+                <span class="note-dot"></span>
+                <p>Educational screening only. Results are not a medical diagnosis.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon icon-blue">01</div>
+                <div>
+                    <p class="stat-label">Total records</p>
+                    <p class="stat-value" id="total-records">0</p>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon icon-green">02</div>
+                <div>
+                    <p class="stat-label">Within range</p>
+                    <p class="stat-value" id="normal-records">0</p>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon icon-orange">03</div>
+                <div>
+                    <p class="stat-label">Review suggested</p>
+                    <p class="stat-value" id="review-records">0</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="records-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PATIENT DIRECTORY</p>
+                    <h2>Screening records</h2>
+                </div>
+                <label class="search-box">
+                    <span>Search</span>
+                    <input type="search" id="search-input" placeholder="Name or email">
+                </label>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date of birth (Age)</th> <!-- Modified Header -->
+                            <th>Glucose</th>
+                            <th>Haemoglobin</th>
+                            <th>Cholesterol</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patients-table"></tbody>
+                </table>
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">+</div>
+                    <h3>No patient records yet</h3>
+                    <p>Add the first screening record to get started.</p>
+                    <button class="secondary-button" id="empty-add-button">Add patient</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="patient-modal">
+        <section class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">PATIENT RECORD</p>
+                    <h2 id="form-title">Add patient</h2>
+                </div>
+                <button class="close-button" id="close-form-button" aria-label="Close form">&times;</button>
+            </div>
+            <form id="patient-form" novalidate>
+                <div class="form-grid">
+                    <label class="wide-field">
+                        <span>Full name</span>
+                        <input type="text" name="full_name" placeholder="Enter patient's name" required>
+                        <small class="field-error" data-error="full_name"></small>
+                    </label>
+                    <label>
+                        <span>Date of birth</span>
+                        <input type="date" name="date_of_birth" max="{{ today }}" required>
+                        <small class="field-error" data-error="date_of_birth"></small>
+                    </label>
+                    <label>
+                        <span>Email address</span>
+                        <input type="email" name="email" placeholder="name@example.com" required>
+                        <small class="field-error" data-error="email"></small>
+                    </label>
+                    <label>
+                        <span>Glucose <em>mg/dL</em></span>
+                        <input type="number" name="glucose" min="1" max="1000" step="0.1" placeholder="e.g. 95" required>
+                        <small class="field-error" data-error="glucose"></small>
+                    </label>
+                    <label>
+                        <span>Haemoglobin <em>g/dL</em></span>
+                        <input type="number" name="haemoglobin" min="0.1" max="30" step="0.1" placeholder="e.g. 14.2" required>
+                        <small class="field-error" data-error="haemoglobin"></small>
+                    </label>
+                    <label>
+                        <span>Cholesterol <em>mg/dL</em></span>
+                        <input type="number" name="cholesterol" min="1" max="1000" step="0.1" placeholder="e.g. 180" required>
+                        <small class="field-error" data-error="cholesterol"></small>
+                    </label>
+                </div>
+                <p class="form-note">Remarks are generated after the record is saved.</p>
+                <div class="form-actions">
+                    <button type="button" class="secondary-button" id="cancel-button">Cancel</button>
+                    <button type="submit" class="primary-button" id="save-button">Save record</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
